@@ -1,16 +1,10 @@
 class Cgl < Formula
   desc "Cut-generation library"
   homepage "https://github.com/coin-or/Cgl"
-  url "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.60.10.tar.gz"
-  sha256 "41b7ac9402db883d9c487eb7101e59eb513cefd726e6e7a669dc94664d9385e6"
+  url "https://github.com/coin-or/Cgl/archive/refs/tags/releases/0.60.11.tar.gz"
+  sha256 "2d57d139c6b777724d7ce7022f58274a8ea7deac8c68973f0ca10a2c78b537c0"
 
   head "https://github.com/coin-or/Cgl.git"
-
-  bottle do
-    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/cgl-0.60.10"
-    sha256 cellar: :any,                 arm64_sonoma: "5e75f7757f2771040c325de0cea03d0150cc6b466348448a997e18095d1d9c76"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "8981d561bd07a5ddd06e1f20f3f37498d36cd5293022a36b4fa64a046a0b2553"
-  end
 
   keg_only "conflicts with formula in core"
 

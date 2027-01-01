@@ -1,15 +1,10 @@
 class Symphony < Formula
   desc "Framework for solving mixed integer linear programs"
   homepage "https://github.com/coin-or/SYMPHONY"
-  url "https://github.com/coin-or/SYMPHONY/archive/refs/tags/releases/5.7.2.tar.gz"
-  sha256 "0807187a907027590fb860454b20cfde29dd61a2ce21b8af6be2ece4327955da"
+  url "https://github.com/coin-or/SYMPHONY/archive/refs/tags/releases/5.7.4.tar.gz"
+  sha256 "7dac4e105b2775df85b5ec2114bb7b90880e0eaa6d14eabfc5a8c8dbba2aa6c3"
 
   head "https://github.com/coin-or/SYMPHONY"
-
-  bottle do
-    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/symphony-5.7.2"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "fa6c70528fb7e19fdcd7dc1696079348dbe7497bfb1b78894305f4c11940b6cd"
-  end
 
   depends_on "pkg-config" => :build
 

@@ -1,17 +1,10 @@
 class Coinutils < Formula
   desc "Utilities used by other Coin-OR projects"
   homepage "https://github.com/coin-or/CoinUtils"
-  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.13.tar.gz"
-  sha256 "ddfea48e10209215748bc9f90a8c04abbb912b662c1aefaf280018d0a181ef79"
+  url "https://github.com/coin-or/CoinUtils/archive/refs/tags/releases/2.11.14.tar.gz"
+  sha256 "251daad730afaeadba20d6a4abca7cd162ae88b06f70d6b877ebb67a1bca95c6"
 
   head "https://github.com/coin-or/CoinUtils.git"
-
-  bottle do
-    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/coinutils-2.11.13"
-    sha256 cellar: :any,                 arm64_tahoe:  "8eeb4bb5b32c8c260afac3164b27686948c0559020e293dbc624f42534c02dcf"
-    sha256 cellar: :any,                 arm64_sonoma: "92c4216e87a59720fea004ed6996d402fe3bd68cba78ec1816223e79f1d27934"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "acc4071c849d6928363ca6d8726484ac37e53f4acfba70018c34c1b1a911a245"
-  end
 
   keg_only "conflicts with formula in core"
 

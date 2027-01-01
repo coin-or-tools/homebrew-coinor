@@ -1,16 +1,10 @@
 class Cbc < Formula
   desc "Mixed integer linear programming solver"
   homepage "https://github.com/coin-or/Cbc"
-  url "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.13.tar.gz"
-  sha256 "62fde44dcf6f3d05c5cd291d7435cdd1b7e8acd3c78ec481dd39fe49cbc40399"
+  url "https://github.com/coin-or/Cbc/archive/refs/tags/releases/2.10.14.tar.gz"
+  sha256 "14eb015ee8cf7f526bf3015e81b4570982708a699c2fefc0bfcc1497f2f19eff"
 
   head "https://github.com/coin-or/Cbc.git"
-
-  bottle do
-    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/cbc-2.10.13"
-    sha256 cellar: :any,                 arm64_sonoma: "a3b28032303b1845e874737a230672f2dfa7edd742cf27b06bd0c8ce6819e216"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "635ca06bf1c43af9f7c906d7c11bb97fbd896733f6f3ef22e4873ff50b21344e"
-  end
 
   keg_only "conflicts with formula in core"
 
