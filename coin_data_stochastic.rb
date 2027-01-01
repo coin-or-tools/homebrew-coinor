@@ -23,4 +23,8 @@ class CoinDataStochastic < Formula
            "--datadir=#{pkgshare}"
     system "make", "install"
   end
+
+  test do
+    assert_path_exists pkgshare/"coin/Data/Stochastic/app0110R.stoch"
+  end
 end

@@ -28,17 +28,17 @@ class Symphony < Formula
             "--enable-gnu-packages",
             "--with-application"]
 
-    ENV.append "CXXFLAGS", "-I#{Formula["readline"].opt_include}"
-    ENV.append "LDFLAGS",  "-L#{Formula["readline"].opt_lib} -lreadline"
+    ENV.append "CXXFLAGS", "-I#{formula_opt_include("readline")}"
+    ENV.append "LDFLAGS",  "-L#{formula_opt_lib("readline")} -lreadline"
 
-    args << "--with-cgl-lib=-L#{Formula["coin-or-tools/coinor/cgl"].opt_lib} -lCgl"
-    args << "--with-cgl-incdir=#{Formula["coin-or-tools/coinor/cgl"].opt_include}/cgl/coin"
+    args << "--with-cgl-lib=-L#{formula_opt_lib("coin-or-tools/coinor/cgl")} -lCgl"
+    args << "--with-cgl-incdir=#{formula_opt_include("coin-or-tools/coinor/cgl")}/cgl/coin"
 
-    args << "--with-clp-lib=-L#{Formula["coin-or-tools/coinor/clp"].opt_lib} -lClp -lOsiClp"
-    args << "--with-clp-incdir=#{Formula["coin-or-tools/coinor/clp"].opt_include}/clp/coin"
+    args << "--with-clp-lib=-L#{formula_opt_lib("coin-or-tools/coinor/clp")} -lClp -lOsiClp"
+    args << "--with-clp-incdir=#{formula_opt_include("coin-or-tools/coinor/clp")}/clp/coin"
 
-    args << "--with-glpk-lib=-L#{Formula["coin-or-tools/coinor/glpk@448"].opt_lib} -lglpk"
-    args << "--with-glpk-incdir=#{Formula["coin-or-tools/coinor/glpk@448"].opt_include}"
+    args << "--with-glpk-lib=-L#{formula_opt_lib("coin-or-tools/coinor/glpk@448")} -lglpk"
+    args << "--with-glpk-incdir=#{formula_opt_include("coin-or-tools/coinor/glpk@448")}"
     args << "--with-gmpl"
 
     system "./configure", *args

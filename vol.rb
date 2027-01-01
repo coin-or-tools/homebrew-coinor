@@ -39,4 +39,8 @@ class Vol < Formula
     ENV.deparallelize # make install fails in parallel.
     system "make", "install"
   end
+
+  test do
+    assert_path_exists include/"vol/coin/VolVolume.hpp"
+  end
 end

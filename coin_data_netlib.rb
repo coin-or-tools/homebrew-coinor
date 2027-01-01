@@ -22,4 +22,8 @@ class CoinDataNetlib < Formula
            "--datadir=#{pkgshare}"
     system "make", "install"
   end
+
+  test do
+    assert_path_exists pkgshare/"coin/Data/Netlib/boeing1.mps.gz"
+  end
 end

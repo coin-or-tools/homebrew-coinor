@@ -22,4 +22,8 @@ class CoinDataSample < Formula
            "--datadir=#{pkgshare}"
     system "make", "install"
   end
+
+  test do
+    assert_path_exists pkgshare/"coin/Data/Sample/afiro.mps"
+  end
 end

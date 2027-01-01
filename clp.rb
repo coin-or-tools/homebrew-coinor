@@ -34,31 +34,31 @@ class Clp < Formula
             "--with-dot"]
 
     if build.with? "openblas"
-      openblaslib = "-L#{Formula["openblas"].opt_lib} -lopenblas"
-      openblasinc = Formula["openblas"].opt_include.to_s
+      openblaslib = "-L#{formula_opt_lib("openblas")} -lopenblas"
+      openblasinc = formula_opt_include("openblas").to_s
       args << "--with-blas-lib=#{openblaslib}"
       args << "--with-blas-incdir=#{openblasinc}"
       args << "--with-lapack-lib=#{openblaslib}"
       args << "--with-lapack-incdir=#{openblasinc}"
     end
 
-    args << "--with-glpk-lib=-L#{Formula["coin-or-tools/coinor/glpk@448"].opt_lib} -lglpk"
-    args << "--with-glpk-incdir=#{Formula["coin-or-tools/coinor/glpk@448"].opt_include}"
+    args << "--with-glpk-lib=-L#{formula_opt_lib("coin-or-tools/coinor/glpk@448")} -lglpk"
+    args << "--with-glpk-incdir=#{formula_opt_include("coin-or-tools/coinor/glpk@448")}"
 
-    args << "--with-asl-incdir=#{Formula["ampl-mp@3.1.0"].opt_include}/asl"
-    args << "--with-asl-lib=-L#{Formula["ampl-mp@3.1.0"].opt_lib} -lasl"
+    args << "--with-asl-incdir=#{formula_opt_include("ampl-mp@3.1.0")}/asl"
+    args << "--with-asl-lib=-L#{formula_opt_lib("ampl-mp@3.1.0")} -lasl"
 
     mumps_libs = %w[-ldmumps -lmumps_common -lpord -lmpiseq]
-    mumps_libcmd = "-L#{Formula["coin-or-tools/coinor/mumps-seq"].opt_lib} " + mumps_libs.join(" ")
-    args << "--with-mumps-incdir=#{Formula["coin-or-tools/coinor/mumps-seq"].opt_libexec}/include"
+    mumps_libcmd = "-L#{formula_opt_lib("coin-or-tools/coinor/mumps-seq")} " + mumps_libs.join(" ")
+    args << "--with-mumps-incdir=#{formula_opt_libexec("coin-or-tools/coinor/mumps-seq")}/include"
     args << "--with-mumps-lib=#{mumps_libcmd}"
 
     if build.with? "suite-sparse"
       # configure: error: Cannot find symbol(s) amd_defaults with AMD
-      args << "--with-amd-incdir=#{Formula["suite-sparse"].opt_include}"
-      args << "--with-amd-lib=-L#{Formula["suite-sparse"].opt_lib} -lamd"
-      args << "--with-cholmod-incdir=#{Formula["suite-sparse"].opt_include}"
-      args << "--with-cholmod-lib=-L#{Formula["suite-sparse"].opt_lib} -lcolamd -lcholmod -lsuitesparseconfig"
+      args << "--with-amd-incdir=#{formula_opt_include("suite-sparse")}"
+      args << "--with-amd-lib=-L#{formula_opt_lib("suite-sparse")} -lamd"
+      args << "--with-cholmod-incdir=#{formula_opt_include("suite-sparse")}"
+      args << "--with-cholmod-lib=-L#{formula_opt_lib("suite-sparse")} -lcolamd -lcholmod -lsuitesparseconfig"
     end
 
     system "./configure", *args
@@ -67,5 +67,9 @@ class Clp < Formula
     system "make", "test"
     ENV.deparallelize # make install fails in parallel.
     system "make", "install"
+  end
+
+  test do
+    assert_path_exists include/"clp/coin/ClpSimplex.hpp"
   end
 end

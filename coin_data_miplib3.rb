@@ -22,4 +22,8 @@ class CoinDataMiplib3 < Formula
            "--datadir=#{pkgshare}"
     system "make", "install"
   end
+
+  test do
+    assert_path_exists pkgshare/"coin/Data/miplib3/nw04.gz"
+  end
 end

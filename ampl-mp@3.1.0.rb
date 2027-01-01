@@ -41,11 +41,13 @@ class AmplMpAT310 < Formula
   end
 
   def install
+    rpath_main = rpath
+    rpath_libexec = rpath(source: libexec/"bin")
     args = %W[
       -DAMPL_LIBRARY_DIR=#{libexec}/bin
       -DBUILD_SHARED_LIBS=ON
       -DBUILD_TESTS=OFF
-      -DCMAKE_INSTALL_RPATH=#{rpath};#{rpath(source: libexec/"bin")}
+      -DCMAKE_INSTALL_RPATH=#{rpath_main};#{rpath_libexec}
       -DCMAKE_DISABLE_FIND_PACKAGE_ODBC=TRUE
     ]
 

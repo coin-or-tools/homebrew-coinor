@@ -34,11 +34,11 @@ class Cbc < Formula
             "--enable-cbc-parallel",
             "--with-dot"]
 
-    args << "--with-glpk-lib=-L#{Formula["coin-or-tools/coinor/glpk@448"].opt_lib} -lglpk"
-    args << "--with-glpk-incdir=#{Formula["coin-or-tools/coinor/glpk@448"].opt_include}"
+    args << "--with-glpk-lib=-L#{formula_opt_lib("coin-or-tools/coinor/glpk@448")} -lglpk"
+    args << "--with-glpk-incdir=#{formula_opt_include("coin-or-tools/coinor/glpk@448")}"
 
-    args << "--with-asl-incdir=#{Formula["ampl-mp@3.1.0"].opt_include}/asl"
-    args << "--with-asl-lib=-L#{Formula["ampl-mp@3.1.0"].opt_lib} -lasl"
+    args << "--with-asl-incdir=#{formula_opt_include("ampl-mp@3.1.0")}/asl"
+    args << "--with-asl-lib=-L#{formula_opt_lib("ampl-mp@3.1.0")} -lasl"
 
     system "./configure", *args
 
@@ -46,5 +46,9 @@ class Cbc < Formula
     system "make", "test"
     ENV.deparallelize # make install fails in parallel.
     system "make", "install"
+  end
+
+  test do
+    assert_path_exists include/"cbc/coin/CbcModel.hpp"
   end
 end

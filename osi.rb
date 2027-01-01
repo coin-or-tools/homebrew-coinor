@@ -26,16 +26,16 @@ class Osi < Formula
             "--with-sample-datadir=#{Formula["coin-or-tools/coinor/coin_data_sample"].opt_pkgshare}/coin/Data/Sample",
             "--with-netlib-datadir=#{Formula["coin-or-tools/coinor/coin_data_netlib"].opt_pkgshare}/coin/Data/Netlib",
             "--with-dot",
-            "--with-glpk-lib=-L#{Formula["coin-or-tools/coinor/glpk@448"].opt_lib} -lglpk",
-            "--with-glpk-incdir=#{Formula["coin-or-tools/coinor/glpk@448"].opt_include}"]
+            "--with-glpk-lib=-L#{formula_opt_lib("coin-or-tools/coinor/glpk@448")} -lglpk",
+            "--with-glpk-incdir=#{formula_opt_include("coin-or-tools/coinor/glpk@448")}"]
 
     # the build fails if we include the location of CoinUtils: symbols that are in libglpk are supposedly undefined
     # "--with-coinutils-lib=-L#{Formula["coin-or-tools/coinor/coinutils"].opt_lib} -lCoinUtils",
     # "--with-coinutils-incdir=#{Formula["coin-or-tools/coinor/coinutils"].opt_include}/coinutils/coin"]
 
     if build.with? "openblas"
-      openblaslib = "-L#{Formula["openblas"].opt_lib} -lopenblas"
-      openblasinc = Formula["openblas"].opt_include.to_s
+      openblaslib = "-L#{formula_opt_lib("openblas")} -lopenblas"
+      openblasinc = formula_opt_include("openblas").to_s
       args << "--with-blas-lib=#{openblaslib}"
       args << "--with-blas-incdir=#{openblasinc}"
       args << "--with-lapack-lib=#{openblaslib}"
@@ -48,5 +48,9 @@ class Osi < Formula
     system "make"
     system "make", "test"
     system "make", "install"
+  end
+
+  test do
+    assert_path_exists include/"osi/coin/OsiSolverInterface.hpp"
   end
 end

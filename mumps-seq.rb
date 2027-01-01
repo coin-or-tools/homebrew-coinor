@@ -36,9 +36,9 @@ class MumpsSeq < Formula
 
     lib_args = []
 
-    metis_libs = ["-L#{Formula["metis"].opt_lib}", "-lmetis"]
-    make_args += ["LMETISDIR=#{Formula["metis"].opt_lib}",
-                  "IMETIS=-I#{Formula["metis"].opt_include}",
+    metis_libs = ["-L#{formula_opt_lib("metis")}", "-lmetis"]
+    make_args += ["LMETISDIR=#{formula_opt_lib("metis")}",
+                  "IMETIS=-I#{formula_opt_include("metis")}",
                   "LMETIS=#{metis_libs.join(" ")}"]
     lib_args += metis_libs
 
@@ -50,7 +50,7 @@ class MumpsSeq < Formula
                   "FC=gfortran -fPIC",
                   "FL=gfortran -fPIC"]
 
-    blas_lib = ["-L#{Formula["openblas"].opt_lib}", "-lopenblas"]
+    blas_lib = ["-L#{formula_opt_lib("openblas")}", "-lopenblas"]
     make_args << "LIBBLAS=#{blas_lib.join(" ")}"
     make_args << "LAPACK=#{blas_lib.join(" ")}"
     lib_args += blas_lib
@@ -112,10 +112,10 @@ class MumpsSeq < Formula
     cp_r pkgshare/"examples", testpath
     opts = ["-fopenmp"]
     includes = "-I#{opt_include}"
-    ENV.prepend_path "LD_LIBRARY_PATH", Formula["metis"].opt_lib unless OS.mac?
-    opts << "-L#{Formula["metis"].opt_lib}" << "-lmetis"
+    ENV.prepend_path "LD_LIBRARY_PATH", formula_opt_lib("metis") unless OS.mac?
+    opts << "-L#{formula_opt_lib("metis")}" << "-lmetis"
     opts << "-lmumps_common" << "-lpord" << "-lmpiseq"
-    opts << "-L#{Formula["openblas"].opt_lib}" << "-lopenblas"
+    opts << "-L#{formula_opt_lib("openblas")}" << "-lopenblas"
 
     cd testpath/"examples" do
       system "gfortran", "-o", "ssimpletest", "ssimpletest.F", "-L#{opt_lib}", "-lsmumps", includes, *opts

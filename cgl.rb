@@ -28,8 +28,8 @@ class Cgl < Formula
             "--datadir=#{pkgshare}",
             "--includedir=#{include}/cgl",
             "--with-sample-datadir=#{Formula["coin-or-tools/coinor/coin_data_sample"].opt_pkgshare}/coin/Data/Sample",
-            "--with-clp-lib=-L#{Formula["coin-or-tools/coinor/clp"].opt_lib} -lClp",
-            "--with-clp-incdir=#{Formula["coin-or-tools/coinor/clp"].opt_include}/clp/coin",
+            "--with-clp-lib=-L#{formula_opt_lib("coin-or-tools/coinor/clp")} -lClp",
+            "--with-clp-incdir=#{formula_opt_include("coin-or-tools/coinor/clp")}/clp/coin",
             "--with-dot",
             "--without-osidylp",
             "--without-osivol"]
@@ -40,5 +40,9 @@ class Cgl < Formula
     system "make", "test"
     ENV.deparallelize # make install fails in parallel.
     system "make", "install"
+  end
+
+  test do
+    assert_path_exists include/"cgl/coin/CglCutGenerator.hpp"
   end
 end

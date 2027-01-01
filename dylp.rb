@@ -37,4 +37,8 @@ class Dylp < Formula
     ENV.deparallelize # make install fails in parallel.
     system "make", "install"
   end
+
+  test do
+    assert_path_exists include/"dylp/coin/OsiDylpWarmStartBasis.hpp"
+  end
 end

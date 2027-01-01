@@ -32,16 +32,16 @@ class Coinutils < Formula
             "--with-dot"]
 
     if build.with? "openblas"
-      openblaslib = "-L#{Formula["openblas"].opt_lib} -lopenblas"
-      openblasinc = Formula["openblas"].opt_include.to_s
+      openblaslib = "-L#{formula_opt_lib("openblas")} -lopenblas"
+      openblasinc = formula_opt_include("openblas").to_s
       args << "--with-blas-lib=#{openblaslib}"
       args << "--with-blas-incdir=#{openblasinc}"
       args << "--with-lapack-lib=#{openblaslib}"
       args << "--with-lapack-incdir=#{openblasinc}"
     end
 
-    args << "--with-glpk-lib=-L#{Formula["coin-or-tools/coinor/glpk@448"].opt_lib} -lglpk"
-    args << "--with-glpk-incdir=#{Formula["coin-or-tools/coinor/glpk@448"].opt_include}"
+    args << "--with-glpk-lib=-L#{formula_opt_lib("coin-or-tools/coinor/glpk@448")} -lglpk"
+    args << "--with-glpk-incdir=#{formula_opt_include("coin-or-tools/coinor/glpk@448")}"
 
     system "./configure", *args
 
@@ -49,5 +49,9 @@ class Coinutils < Formula
     ENV.deparallelize # make install fails in parallel.
     system "make", "test"
     system "make", "install"
+  end
+
+  test do
+    assert_path_exists include/"coinutils/coin/CoinPackedMatrix.hpp"
   end
 end
