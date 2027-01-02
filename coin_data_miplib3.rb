@@ -8,10 +8,10 @@ class CoinDataMiplib3 < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/coin_data_miplib3-1.2.9"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "bd9a8bfba1497fd370c840fd5fdf055ff591f89588188088b9cb2e33ca1ee768"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma: "8695217e1434c8c465e12e2ff6ba47ed2a398ae2d6c7b19da4c137e1f3521c85"
-    sha256 cellar: :any_skip_relocation, sequoia:      "9387674df66a7ba6b116073a6c77a7e616906ed74d8f2d80b6a3b4f36db836fd"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "1b7558af1d2d53b6a08ff387ad96b94ea7d7c4521e02458e920c9636d3316f7d"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "284cbf862d58e032a3edc66c6583b9839f0363637769ebca330c42e313ec21b7"
+    sha256 cellar: :any_skip_relocation, sequoia:      "c816c67645ab936e86d039800aee8caac96cc79b55d6efc4c6f330dbf0d939f4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "5c85b4129b7ae232a9cac9519c9aad3306cf4e30ce773e4293077dc98cc7051b"
   end
 
   def install
