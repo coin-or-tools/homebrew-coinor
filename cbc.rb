@@ -6,6 +6,12 @@ class Cbc < Formula
 
   head "https://github.com/coin-or/Cbc.git"
 
+  bottle do
+    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/cbc-2.10.14"
+    sha256 cellar: :any, arm64_tahoe:  "e236d16cbf4348810c40f73c73688f2918bfab75016844412a01c112921b5ccf"
+    sha256 cellar: :any, x86_64_linux: "eff1cd6afd57cf6bdb25217c589cce85843959b6bef859f84f388c8c9d8ee955"
+  end
+
   keg_only "conflicts with formula in core"
 
   depends_on "pkg-config" => :build
