@@ -9,8 +9,8 @@ class Dylp < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/dylp-1.10.4_1"
-    rebuild 1
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "f45199230bd5237d36a09c24cf791abac0b819bef408b0df086bd9fa9d5f5482"
+    rebuild 2
+    sha256 cellar: :any, x86_64_linux: "9a5eb70e53b5b31e2fa23bbcb36f5c754fe683655866d452f73d342e7135240f"
   end
 
   depends_on "bzip2"
