@@ -6,6 +6,12 @@ class Clp < Formula
 
   head "https://github.com/coin-or/Clp.git"
 
+  bottle do
+    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/clp-1.17.12"
+    sha256 cellar: :any, arm64_tahoe:  "70f25696ef0fd4f98c53233c18916c1f9d7ef9e9a97255a0728f4cfc039ea015"
+    sha256 cellar: :any, x86_64_linux: "35a8891e282aa31c643cfdc916ced7664d00ee4aa96508434121c70f38407ec2"
+  end
+
   keg_only "conflicts with formula in core"
 
   depends_on "pkg-config" => :build
