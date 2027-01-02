@@ -6,6 +6,12 @@ class Osi < Formula
 
   head "https://github.com/coin-or/Osi.git"
 
+  bottle do
+    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/osi-0.108.13"
+    sha256 cellar: :any, arm64_tahoe:  "2f5438f3648521c9d45d02bcd20452bbfff2a8b288a4845eb348a7bce4c92057"
+    sha256 cellar: :any, x86_64_linux: "baf10a7c3f167dd33b2fa595b99edac307f06b19896223a877d0c84df5ac0352"
+  end
+
   keg_only "conflicts with formula in core"
 
   depends_on "pkg-config" => :build
