@@ -9,10 +9,9 @@ class Vol < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/vol-1.5.4_1"
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:  "55a0c20cb995b953318164438c42d480f0e1d0c155e6e29879e1c681b0e1b820"
-    sha256 cellar: :any,                 arm64_sonoma: "f2ed46c868db2c9022f0c555543e71ef8279a392ba202da130ecb61aa4bd530d"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "8b5c2d16658982a9a8bd5219b75db01262439d1c69cca12b1bcdaa11f5f59eba"
+    rebuild 2
+    sha256 cellar: :any, arm64_tahoe:  "cbba3d255a492d13c8f12e619b8a53a1f4765422e2e7f6540cf7468e77afc023"
+    sha256 cellar: :any, x86_64_linux: "349e6d1068f468cd0d22723a9ea63f3cd607959a9aa30b986a41669b45e0f5f0"
   end
 
   depends_on "bzip2"
