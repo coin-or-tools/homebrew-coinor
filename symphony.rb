@@ -6,6 +6,11 @@ class Symphony < Formula
 
   head "https://github.com/coin-or/SYMPHONY"
 
+  bottle do
+    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/symphony-5.7.4"
+    sha256 cellar: :any, x86_64_linux: "07efad4ff99badd71c8cad932fcb5f8b293e255d61475348a6421acecebd139d"
+  end
+
   depends_on "pkg-config" => :build
 
   depends_on "coin-or-tools/coinor/cgl"
