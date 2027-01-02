@@ -7,9 +7,9 @@ class AmplMpAT310 < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/ampl-mp@3.1.0-3.1.0"
-    sha256 cellar: :any,                 arm64_sonoma: "d448ee4945a4943bd730587813f9b7d5ea159ac5adbc3240e8488d4a855b9857"
-    sha256 cellar: :any,                 ventura:      "f7cef5bef73b70be543d0baad162b2b382d9a703b3baae082f49e255424797a5"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "e92408864d3721101f8cafe1e6afb29046ebd479b87137714692879090309aa4"
+    rebuild 1
+    sha256 cellar: :any, arm64_tahoe:  "77e3223a22f42a060d74c30e0ee0e43f67b2dc1115be69ecf719156ad8574802"
+    sha256 cellar: :any, x86_64_linux: "df0bb7d0da416f602fbf1d810937f618856d6631f6c1edd321a04251cfc65063"
   end
 
   depends_on "cmake" => :build
