@@ -8,10 +8,10 @@ class CoinDataSample < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/coin_data_sample-1.2.13"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "e64d636fac75b6e38ce9a9df5421d42a665e12efdcabc98665ef59dbd1ed5af3"
-    sha256 cellar: :any_skip_relocation, arm64_sonoma: "f55aae183e32b010721db4dd7b1a527666a62648d0e75e92039553d1d59afb99"
-    sha256 cellar: :any_skip_relocation, sequoia:      "409b329530f382767efa1982ba71e3b03b30efca6a79d59f7e0a273088530ec4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "7a62928fa2833b091a70f1dbf80e09a7f744bd25a8d0c2e4a0621a3b95e470ee"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "21df21f662e543221944fe5d3ede280b216f27262c8077e862557d8fb21a1203"
+    sha256 cellar: :any_skip_relocation, sequoia:      "d1e9dc2fc9600f39dd3970440aeee9858d7dae9e4e733fc682d80ce06eb42830"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "e26d5d99e96490cd0e8df2e6b2f16bdac1552ec18ed206d9bbe63ddf386e16b9"
   end
 
   def install
