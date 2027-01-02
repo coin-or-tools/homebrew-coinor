@@ -6,6 +6,12 @@ class Coinutils < Formula
 
   head "https://github.com/coin-or/CoinUtils.git"
 
+  bottle do
+    root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/coinutils-2.11.14"
+    sha256 cellar: :any, arm64_tahoe:  "12d371d2e0912f2801af138b393133575115592217e0fafa9b111f3ef7499e42"
+    sha256 cellar: :any, x86_64_linux: "0998ec9bf6086d4d6698ee6df4be91f5656cba35359b81a8c8a6e5a738d80a18"
+  end
+
   keg_only "conflicts with formula in core"
 
   depends_on "graphviz" => :build # For documentation.
