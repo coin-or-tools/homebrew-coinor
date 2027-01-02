@@ -49,6 +49,7 @@ class AmplMpAT310 < Formula
       -DBUILD_TESTS=OFF
       -DCMAKE_INSTALL_RPATH=#{rpath_main};#{rpath_libexec}
       -DCMAKE_DISABLE_FIND_PACKAGE_ODBC=TRUE
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     ]
 
     system "cmake", "-S", ".", "-B", "build", *args, *std_cmake_args
