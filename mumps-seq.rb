@@ -8,10 +8,9 @@ class MumpsSeq < Formula
 
   bottle do
     root_url "https://github.com/coin-or-tools/homebrew-coinor/releases/download/mumps-seq-5.5.1_1"
-    rebuild 1
-    sha256 cellar: :any,                 arm64_tahoe:  "0fbdfa95d94afa50b23fc4816fabb98821d4fb22b9c36db5a2a986997191b565"
-    sha256 cellar: :any,                 arm64_sonoma: "e468a195deee434803a2ef8781efa3ddb00b7222cc2a58a743af2ad492d4616b"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "c51abf7fd94aa58cbdfd5c210b3aa9203ca5d3b0ef9d6b7b5bb7fde0b25c8006"
+    rebuild 2
+    sha256 cellar: :any, arm64_tahoe:  "0e1451252a7d30573e026ece9fdd4b63929e476c0ae0ed467f91009f9cdee2d3"
+    sha256 cellar: :any, x86_64_linux: "65cb450fbbb98f38819f9976880f1481f52ddaaa558c165c91bc98bb6f7d604a"
   end
 
   keg_only "conflicts with parallel builds of MUMPS"
